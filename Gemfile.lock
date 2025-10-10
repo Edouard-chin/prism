@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    prism (1.5.2)
+    ed-precompiled_prism (1.5.2)
 
 GEM
   remote: https://rubygems.org/
@@ -47,10 +47,10 @@ PLATFORMS
 
 DEPENDENCIES
   benchmark-ips
+  ed-precompiled_prism!
   ffi
   onigmo
   parser
-  prism!
   rake
   rake-compiler
   rdoc

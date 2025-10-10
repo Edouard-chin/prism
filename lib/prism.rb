@@ -82,7 +82,13 @@ if RUBY_ENGINE == "ruby" and !ENV["PRISM_FFI_BACKEND"]
   # The C extension is the default backend on CRuby.
   Prism::BACKEND = :CEXT
 
-  require "prism/prism"
+  begin
+    ruby_version = /(\d+\.\d+)/.match(::RUBY_VERSION)
+    require "prism/#{ruby_version}/prism"
+  rescue LoadError
+    require "prism/prism"
+  end
+
 else
   # The FFI backend is used on other Ruby implementations.
   Prism::BACKEND = :FFI
